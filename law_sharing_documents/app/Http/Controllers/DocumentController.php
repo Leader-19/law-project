@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Doc\DocumentRequest;
 use App\Models\Category;
 use App\Models\Document;
 use Illuminate\Http\Request;
@@ -37,16 +38,8 @@ class DocumentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(DocumentRequest $request)
     {
-        $request->validate([
-            'doc_name' => 'required|string|max:255',
-            'doc_title' => 'required|string|max:255',
-            'doc_upload' => 'required|file|max:100000',
-            'description' => 'nullable|string|max:500',
-            'category_id' => 'required|exists:categories,id',
-        ]);
-
         $path = $request->file('doc_upload')->store('documents', 'public');
 
         Document::create([
@@ -58,7 +51,6 @@ class DocumentController extends Controller
             'description' => $request->description,
         ]);
 
-        // Use redirect with Inertia for successful creation
         return redirect()->route('documents.index')
             ->with('success', 'Document created successfully!');
     }
@@ -92,17 +84,9 @@ class DocumentController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(DocumentRequest $request, string $id)
     {
         $document = Document::findOrFail($id);
-
-        $request->validate([
-            'doc_name' => 'required|string|max:255',
-            'doc_title' => 'required|string|max:255',
-            'doc_upload' => 'nullable|file|max:100000',
-            'description' => 'nullable|string|max:500',
-            'category_id' => 'nullable|exists:categories,id',
-        ]);
 
         $document->doc_name = $request->doc_name;
         $document->doc_title = $request->doc_title;

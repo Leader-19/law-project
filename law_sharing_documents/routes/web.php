@@ -88,16 +88,16 @@ Route::resource('categories', CategoryController::class)
  */
 Route::resource('documents', DocumentController::class)
     ->only(['create', 'store'])
-    ->middleware('permission:document.create');
+    ->middleware('auth');
 Route::resource('documents', DocumentController::class)
     ->only(['edit', 'update'])
-    ->middleware('permission:document.edit');;
+    ->middleware('auth');
 Route::resource('documents', DocumentController::class)
     ->only(['destroy'])
-    ->middleware('permission:document.delete');;
+    ->middleware('auth');
 Route::resource('documents', DocumentController::class)
     ->only(['index', 'show'])
-    ->middleware('permission:document.create|document.edit|document.delete|document.view');;
+    ->middleware('auth');
 
 /**
  * End Documents route
