@@ -70,15 +70,11 @@ class DocumentController extends Controller
             if (file_exists($path)) {
                 if ($ext === 'docx') {
                     $phpWord = \PhpOffice\PhpWord\IOFactory::load($path);
-                    $sections = $phpWord->getSections();
-                    foreach ($sections as $section) {
-                        $elements = $section->getElements();
-                        foreach ($elements as $element) {
-                            if (method_exists($element, 'getText')) {
-                                $content .= $element->getText() . ' ';
-                            }
-                        }
-                    }
+                    $writer = new \PhpOffice\PhpWord\Writer\HTML($phpWord);
+                    $tempHtml = tempnam(sys_get_temp_dir(), 'docx') . '.html';
+                    $writer->save($tempHtml, 'HTML');
+                    $content = file_get_contents($tempHtml);
+                    unlink($tempHtml);
                 } elseif ($ext === 'pdf') {
                     $parser = new \Smalot\PdfParser\Parser();
                     $pdf = $parser->parseFile($path);

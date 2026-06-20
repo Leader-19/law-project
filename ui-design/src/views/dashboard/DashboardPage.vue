@@ -1,5 +1,5 @@
 <template>
-  <div class="px-4 md:px-6 lg:px-10 py-8 max-w-6xl mx-auto">
+  <div class="px-4 md:px-6 lg:px-10 py-8 max-w-8xl mx-auto">
     <h1 class="font-display font-bold text-3xl text-gray-900 dark:text-white mb-8">
       {{ currentLang === 'en' ? 'Dashboard' : 'ផ្ទាំងគ្រប់គ្រង' }}
     </h1>

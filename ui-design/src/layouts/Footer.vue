@@ -5,12 +5,13 @@
         <!-- Brand -->
         <div class="space-y-4">
           <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-lg">
+            <!-- <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-lg">
               <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
               </svg>
-            </div>
-            <span class="font-display font-800 text-xl gradient-text">SD</span>
+            </div> -->
+            <span class="font-display font-800 text-xl">SPRITUP Organization
+            </span>
           </div>
           <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
             {{ currentLang === 'en'
@@ -18,9 +19,7 @@
               : 'វេទិកាទំនើបសម្រាប់ការបង្កើតនិងពង្រីកវត្តមានឌីជីថលរបស់អ្នក។' }}
           </p>
           <div class="flex gap-3">
-            <a 
-              v-for="social in socials" 
-              :key="social.name"
+            <a v-for="social in socials" :key="social.name"
               class="w-9 h-9 rounded-xl bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-gray-500 dark:text-gray-400 hover:bg-brand-100 dark:hover:bg-brand-900/40 hover:text-brand-600 dark:hover:text-brand-400 transition-colors cursor-pointer">
               <span v-html="social.icon" class="w-4 h-4"></span>
             </a>
@@ -33,9 +32,7 @@
             {{ currentLang === 'en' ? 'About Us' : 'អំពីយើង' }}
           </h4>
           <ul class="space-y-2.5">
-            <li 
-              v-for="link in footerAbout" 
-              :key="link.en"
+            <li v-for="link in footerAbout" :key="link.en"
               class="text-sm text-gray-500 dark:text-gray-400 hover:text-brand-600 dark:hover:text-brand-400 cursor-pointer transition-colors">
               {{ currentLang === 'en' ? link.en : link.kh }}
             </li>
@@ -49,22 +46,27 @@
           </h4>
           <ul class="space-y-3">
             <li class="flex items-start gap-2.5 text-sm text-gray-500 dark:text-gray-400">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 text-brand-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 text-brand-500 flex-shrink-0" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
-              hello@nexus.io
+                  dinleader200@gmail.com
             </li>
             <li class="flex items-start gap-2.5 text-sm text-gray-500 dark:text-gray-400">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 text-brand-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 text-brand-500 flex-shrink-0" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
               </svg>
-              +1 (555) 000-0000
+              +855 98265667
             </li>
             <li class="flex items-start gap-2.5 text-sm text-gray-500 dark:text-gray-400">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 text-brand-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 text-brand-500 flex-shrink-0" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              {{ currentLang === 'en' ? 'Mon–Fri, 9AM–6PM EST' : 'ច័ន្ទ–សុក្រ, 9AM–6PM EST' }}
+              {{ currentLang === 'en' ? 'Mon–Fri, 9AM–6PM EST' : 'ច័ន្ទ–សុក្រ, 9AM–6PM' }}
             </li>
           </ul>
         </div>
@@ -76,22 +78,29 @@
           </h4>
           <div class="space-y-3">
             <div class="flex items-start gap-2.5 text-sm text-gray-500 dark:text-gray-400">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 text-brand-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 mt-0.5 text-brand-500 flex-shrink-0" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <span>350 Fifth Avenue, Suite 4210, New York, NY 10118</span>
+              <span>Sen Sokh, Pnhom Penh, Canbodia</span>
             </div>
             <!-- Mini Map Placeholder -->
-            <div class="w-full h-28 rounded-xl overflow-hidden bg-gradient-to-br from-brand-100 to-brand-200 dark:from-brand-900/40 dark:to-brand-800/40 flex items-center justify-center relative">
-              <div class="absolute inset-0 opacity-20" style="background-image: repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(99,102,241,0.3) 20px, rgba(99,102,241,0.3) 21px), repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(99,102,241,0.3) 20px, rgba(99,102,241,0.3) 21px);"></div>
+            <div
+              class="w-full h-28 rounded-xl overflow-hidden bg-gradient-to-br from-brand-100 to-brand-200 dark:from-brand-900/40 dark:to-brand-800/40 flex items-center justify-center relative">
+              <div class="absolute inset-0 opacity-20"
+                style="background-image: repeating-linear-gradient(0deg, transparent, transparent 20px, rgba(99,102,241,0.3) 20px, rgba(99,102,241,0.3) 21px), repeating-linear-gradient(90deg, transparent, transparent 20px, rgba(99,102,241,0.3) 20px, rgba(99,102,241,0.3) 21px);">
+              </div>
               <div class="relative z-10 text-center">
                 <div class="w-8 h-8 rounded-full bg-brand-500 flex items-center justify-center mx-auto shadow-lg">
-                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                   </svg>
                 </div>
-                <p class="text-xs text-brand-600 dark:text-brand-400 font-medium mt-1">New York, NY</p>
+                <p class="text-xs text-brand-600 dark:text-brand-400 font-medium mt-1">Pnhom Penh, Cambodia</p>
               </div>
             </div>
           </div>
@@ -99,14 +108,18 @@
       </div>
 
       <!-- Bottom Bar -->
-      <div class="mt-10 pt-6 border-t border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div
+        class="mt-10 pt-6 border-t border-gray-200 dark:border-gray-800 flex flex-col sm:flex-row items-center justify-between gap-3">
         <p class="text-xs text-gray-400">
-          © 2026 Nexus. {{ currentLang === 'en' ? 'All rights reserved.' : 'រក្សាសិទ្ធិគ្រប់យ៉ាង។' }}
+          © 2026 . {{ currentLang === 'en' ? 'All rights reserved.' : 'រក្សាសិទ្ធិគ្រប់យ៉ាង។' }}
         </p>
         <div class="flex gap-4 text-xs text-gray-400">
-          <a class="hover:text-brand-500 cursor-pointer transition-colors">{{ currentLang === 'en' ? 'Privacy' : 'ឯកជនភាព' }}</a>
-          <a class="hover:text-brand-500 cursor-pointer transition-colors">{{ currentLang === 'en' ? 'Terms' : 'លក្ខខណ្ឌ' }}</a>
-          <a class="hover:text-brand-500 cursor-pointer transition-colors">{{ currentLang === 'en' ? 'Cookies' : 'Cookies' }}</a>
+          <a class="hover:text-brand-500 cursor-pointer transition-colors">{{ currentLang === 'en' ? 'Privacy' :
+            'ឯកជនភាព' }}</a>
+          <a class="hover:text-brand-500 cursor-pointer transition-colors">{{ currentLang === 'en' ? 'Terms' :
+            'លក្ខខណ្ឌ' }}</a>
+          <a class="hover:text-brand-500 cursor-pointer transition-colors">{{ currentLang === 'en' ? 'Cookies' :
+            'Cookies' }}</a>
         </div>
       </div>
     </div>

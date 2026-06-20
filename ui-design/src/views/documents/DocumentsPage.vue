@@ -1,5 +1,5 @@
 <template>
-  <div class="px-4 md:px-6 lg:px-10 py-8 max-w-6xl mx-auto">
+  <div class="px-4 md:px-6 lg:px-10 py-8 max-w-8xl mx-auto">
     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
       <h1 class="font-display font-bold text-3xl text-gray-900 dark:text-white">
         {{ currentLang === 'en' ? 'Documents' : 'ឯកសារ' }}
@@ -53,14 +53,15 @@
       <p class="text-gray-500 dark:text-gray-400">{{ currentLang === 'en' ? 'No documents found' : 'រកមិនឃីញឯកសារ' }}</p>
     </div>
 
-    <!-- Document Viewer Modal -->
+
+    <!-- Document Viewer Full-screen -->
     <transition name="fade">
-      <div v-if="viewerOpen" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" @click.self="closeViewer">
-        <div class="bg-white dark:bg-gray-900 rounded-2xl max-w-5xl w-full max-h-[95vh] flex flex-col">
-          <div class="flex items-center justify-between p-4 border-b border-gray-200 dark:border-gray-700">
-            <h3 class="font-display font-semibold text-lg text-gray-900 dark:text-white truncate">{{ viewingDoc?.doc_name }}</h3>
-            <button @click="closeViewer" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <div v-if="viewerOpen" class="fixed inset-0 z-50 bg-black" @click.self="closeViewer">
+        <div class="w-full h-full flex flex-col">
+          <div class="flex items-center justify-between p-4 bg-gray-900 text-white flex-shrink-0">
+            <h3 class="font-display font-semibold text-lg truncate">{{ viewingDoc?.doc_name }}</h3>
+            <button @click="closeViewer" class="p-2 rounded-lg hover:bg-gray-800 transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
               </svg>
             </button>
@@ -70,27 +71,26 @@
             <iframe 
               v-if="fileExt && ['pdf', 'png', 'jpg', 'jpeg', 'gif'].includes(fileExt)"
               :src="fileUrl" 
-              class="w-full h-full border-0"
+              class="w-full h-full border-0 bg-white"
               sandbox="allow-scripts allow-same-origin">
             </iframe>
             
-            <!-- Text content from backend extraction -->
-            <div v-else-if="documentContent" class="p-6 overflow-y-auto h-full">
-              <pre class="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap font-sans">{{ documentContent }}</pre>
-            </div>
+            <!-- HTML content from DOCX - full screen -->
+            <iframe 
+              v-else-if="isHtmlContent"
+              :srcdoc="documentContent"
+              class="w-full h-full border-0 bg-white"
+              sandbox="allow-scripts">
+            </iframe>
             
-            <!-- Fallback for unsupported types -->
-            <div v-else class="p-8 flex flex-col items-center justify-center h-full text-center">
-              <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 6h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h10a2 2 0 012 2v14a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <h4 class="font-display font-semibold text-lg text-gray-900 dark:text-white mb-2">{{ viewingDoc?.doc_name }}</h4>
-              <p class="text-sm text-gray-500 dark:text-gray-400 max-w-md mb-4">
-                {{ currentLang === 'en' ? 'Document preview requires backend text extraction. Run: composer require phpoffice/phpword in your Laravel project.' : 'ការមើលឯកសារត្រូវការបង្រួយប្រាស្រ័យ back-end។ សូត្រសំណាង: composer require phpoffice/phpword នៅលើគម្រោង Laravel របស់អ្នក។' }}
+            <!-- Plain text fallback -->
+            <pre v-else-if="documentContent" class="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap font-sans p-8 leading-relaxed bg-white dark:bg-gray-900 h-full overflow-y-auto">{{ documentContent }}</pre>
+            
+            <!-- No content fallback -->
+            <div v-else class="w-full h-full flex flex-col items-center justify-center text-center p-8 bg-white dark:bg-gray-900">
+              <p class="text-sm text-gray-500">
+                {{ currentLang === 'en' ? 'Cannot preview this file type.' : 'មិនអាចបង្ហាញឯកសារប្រភេទនេះបានទេ' }}
               </p>
-              <p class="text-xs text-gray-400">File: {{ viewingDoc?.doc_upload?.split('/').pop() }}</p>
             </div>
           </div>
         </div>
@@ -118,6 +118,10 @@ const documentContent = ref('')
 
 const fileExt = computed(() => {
   return viewingDoc.value?.doc_upload?.split('.').pop()?.toLowerCase()
+})
+
+const isHtmlContent = computed(() => {
+  return documentContent.value && documentContent.value.includes('<')
 })
 
 const fileUrl = computed(() => {
@@ -169,14 +173,13 @@ const viewDocument = async (doc) => {
   viewerOpen.value = true
   documentContent.value = ''
   
-  // For docx/pptx/xlsx files, try to get extracted text from backend
-  if (['docx', 'pptx', 'xlsx'].includes(fileExt.value)) {
+  if (fileExt.value === 'docx') {
     try {
       const response = await axios.get(`${API_BASE}/documents/${doc.id}/content`)
       documentContent.value = response.data.content || ''
     } catch (error) {
       console.error('Error fetching document content:', error)
-      documentContent.value = 'Content extraction not available. Please install phpoffice/phpword on your backend.'
+      documentContent.value = 'Content extraction failed: ' + error.message
     }
   }
 }

@@ -1,6 +1,6 @@
 <template>
     <!-- Feature Cards -->
-    <section class="px-4 md:px-6 lg:px-10 py-8 md:py-12 max-w-6xl mx-auto">
+    <section class="px-4 md:px-6 lg:px-10 py-8 md:py-12 max-w-8xl mx-auto">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             <div v-for="feature in features" :key="feature.title"
                 class="p-6 rounded-2xl bg-white/80 dark:bg-gray-800/80 glass border border-gray-100 dark:border-gray-700/50 hover:border-brand-300 dark:hover:border-brand-700 transition-all hover:-translate-y-1 hover:shadow-lg group cursor-pointer">

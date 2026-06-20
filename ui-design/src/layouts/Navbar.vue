@@ -3,13 +3,13 @@
     <div class="flex items-center justify-between h-full px-4 lg:px-6">
       <div class="flex items-center gap-3">
         <div class="flex items-center gap-2">
-          <div
+          <!-- <div
             class="w-8 h-8 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center shadow-lg">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24"
               stroke="currentColor" stroke-width="2.5">
               <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
-          </div>
+          </div> -->
           <span class="font-display font-800 text-xl tracking-tight">SPRITUP Organization</span>
         </div>
 
