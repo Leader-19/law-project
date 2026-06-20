@@ -34,7 +34,7 @@ const routes = [
   },
   {
     path: "/donate",
-    name: "donate-use",
+    name: "donate-page",
     component: DonatePage,
   },
   {

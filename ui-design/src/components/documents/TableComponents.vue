@@ -63,12 +63,11 @@
                                 {{ document.category?.title }}
                             </td>
 
-                            <!-- File -->
                             <td class="p-3">
-                                <a :href="`${API_URL}/storage/${document.doc_upload}`" target="_blank"
+                                <button @click="viewDoc(document)"
                                     class="text-indigo-600 hover:underline">
                                     View
-                                </a>
+                                </button>
                             </td>
 
                             <!-- Date -->
@@ -105,9 +104,8 @@
 
 <script setup>
 import { ref, onMounted } from 'vue'
-import { API_URL } from '../../config/env'
 import axios from 'axios'
-
+import { API_URL } from '../../config/env'
 
 const documents = ref([])
 const categories = ref([])
@@ -133,9 +131,11 @@ const fetchDocuments = async () => {
     }
 }
 
+const viewDoc = (doc) => {
+    alert(`View document: ${doc.doc_name}\nDownload is disabled.`)
+}
+
 onMounted(() => {
     fetchDocuments()
 })
-
-
 </script>

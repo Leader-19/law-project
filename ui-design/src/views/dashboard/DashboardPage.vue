@@ -4,7 +4,6 @@
       {{ currentLang === 'en' ? 'Dashboard' : 'ផ្ទាំងគ្រប់គ្រង' }}
     </h1>
 
-    <!-- Metrics -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
       <div 
         v-for="metric in metrics" 
@@ -21,9 +20,7 @@
       </div>
     </div>
 
-    <!-- Main Content Grid -->
     <div class="grid lg:grid-cols-3 gap-5">
-      <!-- Recent Activity -->
       <div class="lg:col-span-2 p-6 rounded-2xl bg-white dark:bg-gray-800/80 border border-gray-100 dark:border-gray-700/50">
         <h2 class="font-display font-semibold text-lg text-gray-900 dark:text-white mb-4">
           {{ currentLang === 'en' ? 'Recent Activity' : 'សកម្មភាពថ្មីៗ' }}
@@ -46,7 +43,6 @@
         </div>
       </div>
 
-      <!-- Top Categories -->
       <div class="p-6 rounded-2xl bg-white dark:bg-gray-800/80 border border-gray-100 dark:border-gray-700/50">
         <h2 class="font-display font-semibold text-lg text-gray-900 dark:text-white mb-4">
           {{ currentLang === 'en' ? 'Top Categories' : 'ប្រភេទកំពូល' }}
@@ -71,15 +67,15 @@
 </template>
 
 <script setup>
-defineProps({
-  currentLang: String,
-})
+import { inject } from 'vue'
+
+const currentLang = inject('currentLang')
 
 const metrics = [
   { title: 'Total Users', titleKh: 'សរុបអ្នកប្រើ', value: '12.5K', change: '+5% from last week', icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.856-1.487M15 10a3 3 0 11-6 0 3 3 0 016 0zM15 20H9m6 0h6" /></svg>', color: 'bg-blue-500' },
   { title: 'Revenue', titleKh: 'ចំណូល', value: '$45.2K', change: '+12% from last week', icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>', color: 'bg-green-500' },
   { title: 'Orders', titleKh: 'បញ្ជាទិញ', value: '324', change: '+8% from last week', icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>', color: 'bg-orange-500' },
-  { title: 'Growth', titleKh: 'ការរីកចម្រើន', value: '24.5%', change: '+3% from last week', icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>', color: 'bg-purple-500' },
+  { title: 'Growth', titleKh: 'ការរីកចម្រើន', value: '24.5%', change: '+3% from last week', icon: '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" text-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>', color: 'bg-purple-500' },
 ]
 
 const activities = [

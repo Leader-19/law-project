@@ -53,7 +53,57 @@ class DocumentController extends Controller
      */
     public function show(string $id)
     {
-        //
+    }
+
+    /**
+     * Get document content for viewing
+     */
+    public function getContent(string $id)
+    {
+        $document = Document::with('category')->findOrFail($id);
+        
+        $path = storage_path('app/public/' . $document->doc_upload);
+        $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
+        
+        $content = '';
+        try {
+            if (file_exists($path)) {
+                if ($ext === 'docx') {
+                    $phpWord = \PhpOffice\PhpWord\IOFactory::load($path);
+                    $sections = $phpWord->getSections();
+                    foreach ($sections as $section) {
+                        $elements = $section->getElements();
+                        foreach ($elements as $element) {
+                            if (method_exists($element, 'getText')) {
+                                $content .= $element->getText() . ' ';
+                            }
+                        }
+                    }
+                } elseif ($ext === 'pdf') {
+                    $parser = new \Smalot\PdfParser\Parser();
+                    $pdf = $parser->parseFile($path);
+                    $content = $pdf->getText();
+                } elseif ($ext === 'xlsx') {
+                    $spreadsheet = \PhpOffice\PhpSpreadsheet\IOFactory::load($path);
+                    foreach ($spreadsheet->getAllSheets() as $sheet) {
+                        foreach ($sheet->getRowIterator() as $row) {
+                            $cells = [];
+                            foreach ($row->getCellIterator() as $cell) {
+                                $cells[] = $cell->getValue();
+                            }
+                            $content .= implode(' ', $cells) . "\n";
+                        }
+                    }
+                }
+            }
+        } catch (\Exception $e) {
+            $content = 'Could not extract file content: ' . $e->getMessage();
+        }
+        
+        return response()->json([
+            'document' => $document,
+            'content' => $content
+        ]);
     }
 
     /**

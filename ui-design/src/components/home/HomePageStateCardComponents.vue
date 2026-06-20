@@ -16,6 +16,9 @@
 </template>
 
 <script setup>
+defineProps({
+  currentLang: { type: String, default: 'en' }
+})
 
 const stats = [
   { value: '99.9%', label: 'Uptime', labelKh: 'ពេលវេលាដំណើរការ', change: '+12% from last month' },

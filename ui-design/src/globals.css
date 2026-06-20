@@ -185,3 +185,41 @@ h1, h2, h3, h4, h5, .font-display {
   transform: translateY(0);
   pointer-events: all;
 }
+
+/* App fade transition */
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+}
+
+/* Fade transition */
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.fade-enter-from, .fade-leave-to {
+  opacity: 0;
+}
+
+/* Slide transition */
+.slide-enter-active, .slide-leave-active {
+  transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+}
+
+.slide-enter-from, .slide-leave-to {
+  transform: translateX(-100%);
+}
+
+/* Sidebar left glass */
+.sidebar-left-glass {
+  background: rgba(255,255,255,0.95);
+  border-right: 1px solid rgba(99,102,241,0.1);
+}
+
+.dark .sidebar-left-glass {
+  background: rgba(13,13,23,0.97);
+  border-right: 1px solid rgba(99,102,241,0.15);
+}
