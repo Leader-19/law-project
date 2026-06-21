@@ -4,6 +4,7 @@ import HomePage from "../views/home/HomePage.vue";
 import DashboardPage from "../views/dashboard/DashboardPage.vue";
 import DocumentsPage from "../views/documents/DocumentsPage.vue";
 import DonatePage from "../views/donates/DonatePage.vue";
+import ContactPage from "../views/contact/ContactPage.vue";
 import TableComponents from "../components/documents/TableComponents.vue";
 import LawTableComponents from "../components/documents/LawTableComponents.vue";
 import KromTableComponents from "../components/documents/KromTableComponents.vue";
@@ -36,6 +37,11 @@ const routes = [
     path: "/donate",
     name: "donate-page",
     component: DonatePage,
+  },
+  {
+    path: "/contact",
+    name: "contact-page",
+    component: ContactPage,
   },
   {
     path: "/all-documents",

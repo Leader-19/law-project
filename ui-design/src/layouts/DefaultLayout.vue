@@ -4,7 +4,7 @@
         @menu-click="setActiveSubmenu" @set-lang="setLang" />
 
     <SidebarLeft :sidebar-left-open="sidebarLeftOpen" :current-lang="currentLang" :active-submenu="activeSubmenu"
-        @toggle="sidebarLeftOpen = !sidebarLeftOpen" @close="sidebarLeftOpen = false" />
+        @toggle="sidebarLeftOpen = !sidebarLeftOpen" @close="sidebarLeftOpen = true" />
 
     <Sidebar :sidebar-open="sidebarOpen" :is-mobile="isMobile" :current-lang="currentLang" @close="sidebarOpen = false"
         @toggle="sidebarOpen = !sidebarOpen" />
@@ -21,7 +21,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, provide } from 'vue'
+import { ref, onMounted, onUnmounted, provide, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import Navbar from './Navbar.vue'
 import Sidebar from './Sidebar.vue'
@@ -31,10 +31,10 @@ import Footer from './Footer.vue'
 const sidebarLeftOpen = ref(true)
 const sidebarOpen = ref(false)
 const isDark = ref(false)
-const currentLang = ref('en')
+const currentLang = ref('kh')
 const isMobile = ref(false)
 const activePage = ref('home-page')
-const activeSubmenu = ref('')
+const activeSubmenu = ref('home')
 const route = useRoute()
 
 provide('currentLang', currentLang)
@@ -74,9 +74,18 @@ onMounted(() => {
     checkMobile()
     window.addEventListener('resize', checkMobile)
     activePage.value = route.name
+    if (route.name === 'home-page') {
+        activeSubmenu.value = 'home'
+    }
 })
 
 onUnmounted(() => {
     window.removeEventListener('resize', checkMobile)
+})
+
+watch(() => route.name, (newName) => {
+    if (newName === 'home-page') {
+        activeSubmenu.value = 'home'
+    }
 })
 </script>

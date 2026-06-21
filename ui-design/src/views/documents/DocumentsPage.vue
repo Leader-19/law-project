@@ -116,6 +116,12 @@ const viewerOpen = ref(false)
 const viewingDoc = ref(null)
 const documentContent = ref('')
 
+watch(() => route.query.search, (newVal) => {
+  if (newVal) {
+    searchQuery.value = newVal
+  }
+}, { immediate: true })
+
 const fileExt = computed(() => {
   return viewingDoc.value?.doc_upload?.split('.').pop()?.toLowerCase()
 })

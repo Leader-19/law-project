@@ -87,9 +87,9 @@ const selectedCategory = ref(null)
 const loading = ref(false)
 
 const homeItems = [
-  { label: 'Dashboard', labelKh: 'ផ្ទាំងគ្រប់គ្រង', to: '/' },
-  { label: 'Analytics', labelKh: 'ស្វ៊ីត', to: '/dashboard' },
-  { label: 'Reports', labelKh: 'រូបិប័យកន្តព័ត៌មាន', to: '/' },
+  { label: 'Objective', labelKh: 'គោលបំណង', to: '/' },
+  { label: 'Donate to Us', labelKh: 'ឧប្បត្ថមពួកយើង', to: '/donate' },
+  { label: 'Contact', labelKh: 'ទំនាក់ទំនង', to: '/contact' },
 ]
 
 const sidebarTitle = computed(() => {

@@ -25,15 +25,16 @@
       </div>
 
       <div class="flex items-center gap-2">
-        <div class="relative hidden sm:block">
-          <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
-            fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35" />
-          </svg>
-          <input type="text" :placeholder="currentLang === 'en' ? 'Search...' : 'ស្វែងរក...'"
-            class="w-64 pl-9 pr-4 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800/80 text-sm text-gray-700 dark:text-gray-300 placeholder-gray-400 border-none outline-none focus:ring-2 focus:ring-brand-400/50 transition" />
-        </div>
+<div class="relative hidden sm:block">
+           <svg xmlns="http://www.w3.org/2000/svg" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+             fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+             <circle cx="11" cy="11" r="8" />
+             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35" />
+           </svg>
+           <input v-model="searchQuery" @keyup.enter="handleSearch" type="text"
+             :placeholder="currentLang === 'en' ? 'Search...' : 'ស្វែងរក...'"
+             class="w-64 pl-9 pr-4 py-2.5 rounded-xl bg-gray-100 dark:bg-gray-800/80 text-sm text-gray-700 dark:text-gray-300 placeholder-gray-400 border-none outline-none focus:ring-2 focus:ring-brand-400/50 transition" />
+         </div>
 
         <button @click="$emit('toggle-dark')"
           class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800/60 transition-colors text-gray-600 dark:text-gray-300">
@@ -85,6 +86,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 const props = defineProps({
   isDark: Boolean,
@@ -94,7 +96,9 @@ const props = defineProps({
 
 const emit = defineEmits(['toggle-dark', 'menu-click', 'set-lang'])
 
+const router = useRouter()
 const langOpen = ref(false)
+const searchQuery = ref('')
 
 const languages = [
   { code: 'en', name: 'English', flag: '🇺🇸' },
@@ -110,5 +114,11 @@ const navItems = [
 const selectLang = (code) => {
   langOpen.value = false
   emit('set-lang', code)
+}
+
+const handleSearch = () => {
+  if (searchQuery.value.trim()) {
+    router.push({ name: 'documents-page', query: { search: searchQuery.value } })
+  }
 }
 </script>
