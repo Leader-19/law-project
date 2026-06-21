@@ -13,7 +13,7 @@ class DocumentsRepository implements DocumentsInterface
         return Document::with('category')->get();
     }
 
-    public function getPaginated($perPage = 10, $page = 1, $search = '')
+    public function getPaginated($perPage = 10, $page = 1, $search = '', $categoryId = null)
     {
         $query = Document::with('category')->orderBy('created_at', 'desc');
 
@@ -23,6 +23,10 @@ class DocumentsRepository implements DocumentsInterface
                   ->orWhere('doc_title', 'like', "%{$search}%")
                   ->orWhere('description', 'like', "%{$search}%");
             });
+        }
+
+        if ($categoryId) {
+            $query->where('category_id', $categoryId);
         }
 
         return $query->paginate($perPage, ['*'], 'page', $page);

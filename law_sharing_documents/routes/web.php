@@ -15,10 +15,12 @@ Route::get('/', function () {
 })->name('home');
 
 /**
- * Dashboard route
- */
+  * Dashboard route
+  */
 Route::get('dashboard', function () {
-    return Inertia::render('Dashboard');
+    return Inertia::render('Dashboard', [
+        'categories' => \App\Models\Category::withCount('documents')->get(),
+    ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 /**

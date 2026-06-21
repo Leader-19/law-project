@@ -19,6 +19,11 @@ class CategoriesService
         return $this->repo->getAll();
     }
 
+    public function getPaginated($perPage = 10)
+    {
+        return $this->repo->getPaginated($perPage);
+    }
+
     public function store($request)
     {
         return $this->repo->store([

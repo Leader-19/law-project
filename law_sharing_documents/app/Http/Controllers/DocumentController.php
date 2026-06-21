@@ -22,8 +22,9 @@ class DocumentController extends Controller
         $perPage = $request->get('per_page', 10);
         $page = $request->get('page', 1);
         $search = $request->get('search', '');
+        $categoryId = $request->get('category_id');
 
-        $paginated = $this->service->getPaginated($perPage, $page, $search);
+        $paginated = $this->service->getPaginated($perPage, $page, $search, $categoryId);
 
         return Inertia::render('Documents/DocumentIndex', [
             'documents' => $paginated->items(),

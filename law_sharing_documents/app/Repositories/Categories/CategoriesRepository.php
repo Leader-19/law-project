@@ -12,6 +12,11 @@ class CategoriesRepository implements CategoriesInterface
         return Category::all();
     }
 
+    public function getPaginated($perPage = 10)
+    {
+        return Category::withCount('documents')->paginate($perPage);
+    }
+
     public function store($data)
     {
         return Category::create($data);

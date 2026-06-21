@@ -48,10 +48,10 @@
 
     <div v-if="loading" class="text-center py-8">
       <p class="text-gray-500 dark:text-gray-400">{{ currentLang === 'en' ? 'Loading documents...' : 'កំពុងទាញឯកសារ...'
-        }}</p>
+      }}</p>
     </div>
 
-    <div v-else class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div v-else-if="!viewerOpen" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
       <div v-for="doc in documents" :key="doc.id"
         class="p-5 rounded-2xl bg-white/80 dark:bg-gray-800/80 glass border border-gray-100 dark:border-gray-700/50 hover:shadow-lg transition-shadow">
         <div class="flex items-start gap-3 mb-3">
@@ -86,64 +86,69 @@
       </div>
     </div>
 
-    <div v-if="!loading && documents.length === 0" class="text-center py-8">
+    <div v-if="loading && !viewerOpen" class="text-center py-8">
       <p class="text-gray-500 dark:text-gray-400">{{ currentLang === 'en' ? 'No documents found' : 'រកមិនឃីញឯកសារ' }}
       </p>
-    </div>
+  </div>
 
-    <div v-if="pagination.last_page > 1" class="flex justify-center mt-8">
-      <div class="flex items-center gap-2">
-        <button @click="changePage(currentPage - 1)" :disabled="currentPage === 1"
-          :class="['px-3 py-1 rounded-lg', currentPage === 1 ? 'text-gray-400 cursor-not-allowed' : 'text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800']">
-          {{ currentLang === 'en' ? 'Previous' : 'មុន' }}
-        </button>
-        <span class="text-sm text-gray-500 dark:text-gray-400">{{ currentPage }} / {{ pagination.last_page }}</span>
-        <button @click="changePage(currentPage + 1)" :disabled="currentPage === pagination.last_page"
-          :class="['px-3 py-1 rounded-lg', currentPage === pagination.last_page ? 'text-gray-400 cursor-not-allowed' : 'text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800']">
-          {{ currentLang === 'en' ? 'Next' : 'បន្ទាប់' }}
+  <div v-if="pagination.last_page > 1" class="flex justify-center mt-8">
+    <div class="flex items-center gap-2">
+      <button @click="changePage(currentPage - 1)" :disabled="currentPage === 1"
+        :class="['px-3 py-1 rounded-lg', currentPage === 1 ? 'text-gray-400 cursor-not-allowed' : 'text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800']">
+        {{ currentLang === 'en' ? 'Previous' : 'មុន' }}
+      </button>
+      <span class="text-sm text-gray-500 dark:text-gray-400">{{ currentPage }} / {{ pagination.last_page }}</span>
+      <button @click="changePage(currentPage + 1)" :disabled="currentPage === pagination.last_page"
+        :class="['px-3 py-1 rounded-lg', currentPage === pagination.last_page ? 'text-gray-400 cursor-not-allowed' : 'text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800']">
+        {{ currentLang === 'en' ? 'Next' : 'បន្ទាប់' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- INLINE FULL VIEW (does NOT affect sidebar/navbar) -->
+  <transition name="fade">
+    <div v-if="viewerOpen"
+      class="relative w-full h-[calc(100vh-140px)] mt-4 bg-black rounded-xl overflow-hidden border">
+      <!-- Header -->
+      <div class="flex items-center justify-between p-3 bg-gray-900 text-white">
+        <h3 class="font-semibold truncate">
+          {{ viewingDoc?.doc_name }}
+        </h3>
+
+        <button @click="closeViewer" class="p-2 hover:bg-gray-800 rounded">
+          ✕
         </button>
       </div>
-    </div>
 
-    <!-- Document Viewer Full-screen -->
-    <transition name="fade">
-      <div v-if="viewerOpen" class="fixed inset-0 z-50 bg-black" @click.self="closeViewer">
-        <div class="w-full h-full flex flex-col">
-          <div class="flex items-center justify-between p-4 bg-gray-900 text-white flex-shrink-0">
-            <h3 class="font-display font-semibold text-lg truncate">{{ viewingDoc?.doc_name }}</h3>
-            <button @click="closeViewer" class="p-2 rounded-lg hover:bg-gray-800 transition-colors">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
-                stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-          <div class="flex-1 overflow-hidden">
-            <!-- PDF/Image viewer -->
-            <iframe v-if="fileExt && ['pdf', 'png', 'jpg', 'jpeg', 'gif'].includes(fileExt)" :src="fileUrl"
-              class="w-full h-full border-0 bg-white" sandbox="allow-scripts allow-same-origin">
-            </iframe>
+      <!-- Viewer Body -->
+      <div class="h-[calc(100vh-200px)] w-full bg-white">
+        <!-- PDF -->
+        <iframe v-if="fileExt === 'pdf'" :src="fileUrl" class="w-full h-full border-0">
+        </iframe>
 
-            <!-- HTML content from DOCX - full screen -->
-            <iframe v-else-if="isHtmlContent" :srcdoc="documentContent" class="w-full h-full border-0 bg-white"
-              sandbox="allow-scripts">
-            </iframe>
-
-            <!-- Plain text fallback -->
-            <pre v-else-if="documentContent"
-              class="text-sm text-gray-800 dark:text-gray-200 whitespace-pre-wrap font-sans p-8 leading-relaxed bg-white dark:bg-gray-900 h-full overflow-y-auto">{{ documentContent }}</pre>
-
-            <!-- No content fallback -->
-            <div v-else
-              class="w-full h-full flex flex-col items-center justify-center text-center p-8 bg-white dark:bg-gray-900">
-              <p class="text-sm text-gray-500">
-                {{ currentLang === 'en' ? 'Cannot preview this file type.' : 'មិនអាចបង្ហាញឯកសារប្រភេទនេះបានទេ' }}
-              </p>
-            </div>
-          </div>
+        <!-- Image -->
+        <div v-else-if="['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(fileExt)"
+          class="w-full h-full flex items-center justify-center">
+          <img :src="fileUrl" class="max-h-full max-w-full object-contain" />
         </div>
+
+        <!-- DOCX HTML -->
+        <iframe v-else-if="isHtmlContent" :srcdoc="documentContent" class="w-full h-full border-0">
+        </iframe>
+
+        <!-- Text -->
+        <pre v-else-if="documentContent" class="p-6 text-sm h-full overflow-auto">
+{{ documentContent }}
+      </pre>
+
+        <!-- Fallback -->
+        <div v-else class="flex items-center justify-center h-full text-gray-500">
+          No preview available
+        </div>
+
       </div>
-    </transition>
+    </div>
+  </transition>
   </div>
 </template>
 
@@ -182,7 +187,9 @@ const isHtmlContent = computed(() => {
 })
 
 const fileUrl = computed(() => {
-  return `${API_URL}/storage/${viewingDoc.value?.doc_upload}`
+  if (!viewingDoc.value?.doc_upload) return ''
+
+  return `${API_URL}/storage/${viewingDoc.value.doc_upload}`
 })
 
 const fetchCategories = async () => {
@@ -289,3 +296,17 @@ watch(() => route.query.category, (newVal) => {
   }
 })
 </script>
+
+<style scoped>
+#download {
+  display: none !important;
+}
+
+#print {
+  display: none !important;
+}
+
+#secondaryDownload {
+  display: none !important;
+}
+</style>
