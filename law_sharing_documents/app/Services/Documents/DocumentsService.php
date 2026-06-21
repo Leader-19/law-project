@@ -19,6 +19,11 @@ class DocumentsService
         return $this->repo->getAll();
     }
 
+    public function getPaginated($perPage = 10, $page = 1, $search = '')
+    {
+        return $this->repo->getPaginated($perPage, $page, $search);
+    }
+
     public function store($request)
     {
         $path = null;

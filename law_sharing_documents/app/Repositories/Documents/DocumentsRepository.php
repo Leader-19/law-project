@@ -4,12 +4,28 @@ namespace App\Repositories\Documents;
 
 use App\Interfaces\Documents\DocumentsInterface;
 use App\Models\Document;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class DocumentsRepository implements DocumentsInterface
 {
     public function getAll()
     {
         return Document::with('category')->get();
+    }
+
+    public function getPaginated($perPage = 10, $page = 1, $search = '')
+    {
+        $query = Document::with('category')->orderBy('created_at', 'desc');
+
+        if ($search) {
+            $query->where(function($q) use ($search) {
+                $q->where('doc_name', 'like', "%{$search}%")
+                  ->orWhere('doc_title', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%");
+            });
+        }
+
+        return $query->paginate($perPage, ['*'], 'page', $page);
     }
 
     public function store($data)

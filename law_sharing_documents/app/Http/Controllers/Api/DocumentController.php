@@ -15,26 +15,46 @@ class DocumentController extends Controller
      */
     public function index(Request $request)
     {
-        // Get all documents with their category
-        $documents = Document::with('category')->get();
+        $perPage = $request->get('per_page', 10);
+        $page = $request->get('page', 1);
+        $search = $request->get('search', '');
+        $categoryId = $request->get('category_id');
 
-        // Get all categories
+        $query = Document::with('category')->orderBy('created_at', 'desc');
+
+        if ($search) {
+            $query->where(function($q) use ($search) {
+                $q->where('doc_name', 'like', "%{$search}%")
+                  ->orWhere('doc_title', 'like', "%{$search}%")
+                  ->orWhere('description', 'like', "%{$search}%");
+            });
+        }
+
+        if ($categoryId) {
+            $query->where('category_id', $categoryId);
+        }
+
+        $documents = $query->paginate($perPage, ['*'], 'page', $page);
+
         $categories = Category::all();
 
-        // Check if this is an Inertia request
         if ($request->header('X-Inertia')) {
-            // Return Inertia response for Inertia requests
             return Inertia::render('Documents/DocumentIndex', [
                 'documents' => $documents,
                 'categories' => $categories,
             ]);
         }
 
-        // Return JSON response for regular API requests
         return response()->json([
             'status' => 'success',
-            'documents' => $documents,
+            'documents' => $documents->items(),
             'categories' => $categories,
+            'pagination' => [
+                'current_page' => $documents->currentPage(),
+                'last_page' => $documents->lastPage(),
+                'per_page' => $documents->perPage(),
+                'total' => $documents->total(),
+            ]
         ]);
     }
 

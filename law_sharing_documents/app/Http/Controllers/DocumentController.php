@@ -17,11 +17,23 @@ class DocumentController extends Controller
         $this->service = $service;
     }
 
-    public function index()
+    public function index(Request $request)
     {
+        $perPage = $request->get('per_page', 10);
+        $page = $request->get('page', 1);
+        $search = $request->get('search', '');
+
+        $paginated = $this->service->getPaginated($perPage, $page, $search);
+
         return Inertia::render('Documents/DocumentIndex', [
-            'documents' => $this->service->getAll(),
+            'documents' => $paginated->items(),
             'categories' => Category::all(),
+            'pagination' => [
+                'current_page' => $paginated->currentPage(),
+                'last_page' => $paginated->lastPage(),
+                'per_page' => $paginated->perPage(),
+                'total' => $paginated->total(),
+            ]
         ]);
     }
 

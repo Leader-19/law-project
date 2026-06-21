@@ -21,6 +21,13 @@ interface Document {
     category_id: number
 }
 
+interface Pagination {
+    current_page: number
+    last_page: number
+    per_page: number
+    total: number
+}
+
 // Breadcrumb
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -32,26 +39,37 @@ const breadcrumbs: BreadcrumbItem[] = [
 // Props from backend
 const props = defineProps<{
     documents: Document[],
-    categories: { id: number, title: string }[]
+    categories: { id: number, title: string }[],
+    pagination: Pagination
 }>()
+
+// ✅ Items per page state
+const itemsPerPage = ref<number>(parseInt(route().params.per_page) || 10)
 
 // ✅ Category filter state
 const selectedCategory = ref<number | null>(null)
-
-// ✅ Filter logic
-const filteredDocuments = computed(() => {
-    if (!selectedCategory.value) return props.documents
-
-    return props.documents.filter(doc =>
-        doc.category_id === selectedCategory.value
-    )
-})
 
 // Delete function
 function deleteDocument(id: number) {
     if (confirm("Are you want to delete this Final Slide")) {
         router.delete(route('documents.destroy', id));
     }
+}
+
+// Change items per page
+function changeItemsPerPage() {
+    router.get(route('documents.index'), {
+        per_page: itemsPerPage.value,
+        page: 1
+    }, { preserveState: true })
+}
+
+// Change page
+function changePage(page: number) {
+    router.get(route('documents.index'), {
+        per_page: itemsPerPage.value,
+        page: page
+    }, { preserveState: true })
 }
 </script>
 
@@ -61,17 +79,36 @@ function deleteDocument(id: number) {
     <AppLayout :breadcrumbs="breadcrumbs">
         <div class="overflow-x-auto p-3">
 
-            <!-- Create Button -->
-            <Link
-                v-if="can('document.create')"
-                :href="route('documents.create')"
-                class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-700 transition"
-            >
-                <Plus class="w-4 h-4" />
-                បង្កើត​ ឯកសារ
-            </Link>
+            <!-- Create Button and Items Per Page -->
+            <div class="flex justify-between items-center mb-4">
+                <Link
+                    v-if="can('document.create')"
+                    :href="route('documents.create')"
+                    class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 rounded-md hover:bg-blue-700 transition"
+                >
+                    <Plus class="w-4 h-4" />
+                    បង្កើត​ ឯកសារ
+                </Link>
 
-            <!-- ✅ Category Row -->
+                <!-- Items per page selector -->
+                <div class="flex items-center gap-2">
+                    <label class="text-xs text-gray-600 dark:text-gray-400">ចំនួនក្នុងមួយទំព័រ:</label>
+                    <select v-model="itemsPerPage" @change="changeItemsPerPage"
+                        class="appearance-none pl-2 pr-6 py-1 rounded border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-xs">
+                        <option :value="10">១០</option>
+                        <option :value="20">២០</option>
+                        <option :value="30">៣០</option>
+                        <option :value="40">៤០</option>
+                        <option :value="50">៥០</option>
+                        <option :value="100">១០០</option>
+                    </select>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-gray-400 -ml-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Category Row -->
             <div class="flex flex-wrap gap-2 mt-4 mb-3">
 
                 <!-- All -->
@@ -113,18 +150,18 @@ function deleteDocument(id: number) {
                         <th class="px-6 py-3">ចំណងជើង</th>
                         <th class="px-6 py-3">File</th>
                         <th class="px-6 py-3">រៀបរាប់</th>
-                        <th class="px-6 py-3 text-center">សកម្មភាព</th>
+                        <th class="px-6 py-3 text-center">សកម្មភកម្ម</th>
                     </tr>
                 </thead>
 
                 <tbody>
                     <tr
-                        v-for="(document, index) in filteredDocuments"
+                        v-for="(document, index) in props.documents"
                         :key="document.id"
                         class="odd:bg-white even:bg-gray-50 dark:odd:bg-gray-900 dark:even:bg-gray-800"
                     >
                         <td class="px-6 py-2">
-                            {{ index + 1 }}
+                            {{ (props.pagination.current_page - 1) * props.pagination.per_page + index + 1 }}
                         </td>
 
                         <td class="px-6 py-2">
@@ -135,7 +172,7 @@ function deleteDocument(id: number) {
                             {{ document.doc_title }}
                         </td>
 
-                        <!-- ✅ File -->
+                        <!-- File -->
                         <td class="px-6 py-2">
                             <a
                                 :href="`/storage/${document.doc_upload}`"
@@ -146,7 +183,7 @@ function deleteDocument(id: number) {
                             </a>
                         </td>
 
-                        <!-- ✅ Description -->
+                        <!-- Description -->
                         <td class="px-6 py-2">
                             {{ document.description }}
                         </td>
@@ -181,7 +218,7 @@ function deleteDocument(id: number) {
                     </tr>
 
                     <!-- Empty state -->
-                    <tr v-if="filteredDocuments.length === 0">
+                    <tr v-if="props.documents.length === 0">
                         <td colspan="6" class="text-center py-4 text-gray-400">
                             No documents found
                         </td>
@@ -189,6 +226,24 @@ function deleteDocument(id: number) {
 
                 </tbody>
             </table>
+
+            <!-- Pagination -->
+            <div v-if="props.pagination.last_page > 1" class="flex justify-center mt-6">
+                <div class="flex items-center gap-2">
+                    <button @click="changePage(props.pagination.current_page - 1)" :disabled="props.pagination.current_page === 1"
+                        :class="['px-3 py-1 rounded text-xs', props.pagination.current_page === 1 ? 'text-gray-400 cursor-not-allowed' : 'text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800']">
+                        មុន
+                    </button>
+                    <span class="text-xs text-gray-500 dark:text-gray-400">
+                        {{ props.pagination.current_page }} / {{ props.pagination.last_page }} ({{ props.pagination.total }} សរុប)
+                    </span>
+                    <button @click="changePage(props.pagination.current_page + 1)" :disabled="props.pagination.current_page === props.pagination.last_page"
+                        :class="['px-3 py-1 rounded text-xs', props.pagination.current_page === props.pagination.last_page ? 'text-gray-400 cursor-not-allowed' : 'text-gray-600 hover:bg-gray-100 dark:hover:bg-gray-800']">
+                        បន្ទាប់
+                    </button>
+                </div>
+            </div>
+
         </div>
     </AppLayout>
 </template>
